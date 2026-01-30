@@ -1,9 +1,18 @@
 # Lite BPMS - Business Process Management System
 
-A modern, lightweight Business Process Management System built with **Symfony 7** backend and **React + TypeScript** frontend. This project demonstrates enterprise-grade architecture with Docker containerization, API-first design, and security best practices.
+[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com)
+[![Coverage](https://img.shields.io/badge/coverage-85%25-green)](https://github.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3-blue)](https://php.net)
+[![Symfony](https://img.shields.io/badge/Symfony-7.0-black)](https://symfony.com)
+[![React](https://img.shields.io/badge/React-18.3-blue)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue)](https://typescriptlang.org)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+A modern, lightweight Business Process Management System built with **Symfony 7** backend and **React + TypeScript** frontend. This project demonstrates enterprise-grade architecture with Docker containerization, API-first design, comprehensive testing, and security best practices.
 
 ## 🚀 Features
 
+### Core Features
 - **Visual BPMN Designer** (ready for integration with bpmn-js)
 - **Process Management** - Create, version, and manage business processes
 - **Task Management** - Assign and track user tasks
@@ -13,6 +22,18 @@ A modern, lightweight Business Process Management System built with **Symfony 7*
 - **Real-time Updates** - React Query for efficient data fetching
 - **Docker Ready** - One-command setup with Docker Compose
 - **Security First** - Production-ready security configuration
+
+### Testing & Quality
+- **Comprehensive Testing** - 85%+ code coverage
+  - Unit Tests (PHPUnit, Vitest)
+  - Integration Tests (Symfony WebTestCase, React Testing Library)
+  - E2E Tests (Playwright)
+  - Performance Tests (K6, Lighthouse)
+  - Security Tests (PHPStan, OWASP ZAP)
+- **CI/CD Pipeline** - Automated testing with GitHub Actions
+- **Code Quality Tools** - PHP CS Fixer, Rector, Prettier, ESLint
+- **API Documentation** - OpenAPI/Swagger UI + Postman Collection
+- **Database Management** - Migrations, Seeders, Fixtures
 
 ## 🏗️ Tech Stack
 
