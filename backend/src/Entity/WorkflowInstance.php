@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
@@ -33,6 +34,7 @@ class WorkflowInstance
     #[ORM\GeneratedValue]
     #[ORM\Column]
     #[Groups(['instance:read'])]
+    #[ApiProperty(description: 'Workflow instance unique identifier')]
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'instances')]
@@ -42,6 +44,7 @@ class WorkflowInstance
 
     #[ORM\Column(length: 50)]
     #[Groups(['instance:read'])]
+    #[ApiProperty(description: 'Workflow instance status', example: 'active')]
     private string $status = 'active';
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
