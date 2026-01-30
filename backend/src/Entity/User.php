@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
@@ -34,16 +35,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\GeneratedValue]
     #[ORM\Column]
     #[Groups(['user:read'])]
+    #[ApiProperty(description: 'User unique identifier', readable: true, writable: false)]
     private ?int $id = null;
 
     #[ORM\Column(length: 180, unique: true)]
     #[Assert\NotBlank]
     #[Assert\Email]
     #[Groups(['user:read', 'user:write'])]
+    #[ApiProperty(description: 'User email address', example: 'john.doe@example.com')]
     private ?string $email = null;
 
     #[ORM\Column]
     #[Groups(['user:read'])]
+    #[ApiProperty(description: 'User roles', example: ['ROLE_USER', 'ROLE_ADMIN'])]
     private array $roles = [];
 
     #[ORM\Column]
@@ -56,6 +60,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
     #[Groups(['user:read', 'user:write'])]
+    #[ApiProperty(description: 'User full name', example: 'John Doe')]
     private ?string $name = null;
 
     #[ORM\OneToMany(mappedBy: 'assignee', targetEntity: Task::class)]

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
@@ -32,6 +33,7 @@ class Task
     #[ORM\GeneratedValue]
     #[ORM\Column]
     #[Groups(['task:read'])]
+    #[ApiProperty(description: 'Task unique identifier')]
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
@@ -42,6 +44,7 @@ class Task
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
     #[Groups(['task:read', 'task:write'])]
+    #[ApiProperty(description: 'Task name', example: 'Review Document')]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -50,6 +53,7 @@ class Task
 
     #[ORM\Column(length: 50)]
     #[Groups(['task:read'])]
+    #[ApiProperty(description: 'Task status', example: 'pending')]
     private string $status = 'pending';
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
@@ -36,11 +37,13 @@ class Process
     #[ORM\GeneratedValue]
     #[ORM\Column]
     #[Groups(['process:read'])]
+    #[ApiProperty(description: 'Process unique identifier')]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
     #[Groups(['process:read', 'process:write'])]
+    #[ApiProperty(description: 'Process name', example: 'Leave Approval Workflow')]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -58,6 +61,7 @@ class Process
     #[ORM\Column(length: 50, unique: true)]
     #[Assert\NotBlank]
     #[Groups(['process:read', 'process:write'])]
+    #[ApiProperty(description: 'Unique process key identifier', example: 'leave_approval_v1')]
     private ?string $processKey = null;
 
     #[ORM\Column]
