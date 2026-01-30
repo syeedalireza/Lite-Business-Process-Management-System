@@ -1,0 +1,45 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+backend/vendor/
+frontend/node_modules/
+
+# Symfony
+backend/var/
+backend/public/bundles/
+backend/config/jwt/*.pem
+
+# React / Vite
+frontend/dist/
+frontend/.vite/
+frontend/dist-ssr/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+docker/php/composer.phar
+
+# Build artifacts
+*.cache
+
+# Test coverage
+coverage/
+.phpunit.result.cache
