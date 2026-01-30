@@ -12,7 +12,12 @@
     "test:e2e": "playwright test",
     "test:performance": "k6 run performance/backend/load-test.js",
     "lint:backend": "cd backend && vendor/bin/phpstan analyse",
-    "lint:frontend": "cd frontend && npm run lint"
+    "lint:frontend": "cd frontend && npm run lint",
+    "format:backend": "cd backend && vendor/bin/php-cs-fixer fix",
+    "format:frontend": "cd frontend && npm run format",
+    "format:all": "npm run format:backend && npm run format:frontend",
+    "quality:check": "npm run lint:backend && npm run lint:frontend && npm run format:check",
+    "format:check": "cd frontend && npm run format:check"
   },
   "keywords": ["bpms", "workflow", "process-management"],
   "author": "",
