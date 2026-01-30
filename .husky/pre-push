@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "Running pre-push checks..."
+
+# Run all backend tests
+echo "→ Running all backend tests..."
+cd backend && vendor/bin/phpunit || {
+    echo "❌ Backend tests failed!"
+    exit 1
+}
+cd ..
+
+# Run all frontend tests
+echo "→ Running all frontend tests..."
+cd frontend && npm run test:run || {
+    echo "❌ Frontend tests failed!"
+    exit 1
+}
+cd ..
+
+# Run PHPStan
+echo "→ Running PHPStan..."
+cd backend && vendor/bin/phpstan analyse || {
+    echo "❌ PHPStan analysis failed!"
+    exit 1
+}
+cd ..
+
+echo "✅ Pre-push checks passed!"

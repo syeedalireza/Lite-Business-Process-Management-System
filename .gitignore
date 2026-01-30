@@ -1,22 +1,3 @@
-# Environment files
-.env
-.env.local
-.env.*.local
-
-# Dependencies
-backend/vendor/
-frontend/node_modules/
-
-# Symfony
-backend/var/
-backend/public/bundles/
-backend/config/jwt/*.pem
-
-# React / Vite
-frontend/dist/
-frontend/.vite/
-frontend/dist-ssr/
-
 # IDE
 .idea/
 .vscode/
@@ -34,12 +15,30 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Docker
-docker/php/composer.phar
+# Dependencies
+node_modules/
 
-# Build artifacts
-*.cache
+# Environment
+.env
+.env.local
+.env.*.local
 
 # Test coverage
 coverage/
-.phpunit.result.cache
+*.lcov
+
+# Build outputs
+dist/
+build/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Security reports
+security/reports/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

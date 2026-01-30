@@ -1,0 +1,23 @@
+{
+  "name": "lite-bpms",
+  "version": "1.0.0",
+  "description": "Lite Business Process Management System",
+  "scripts": {
+    "security:audit": "npm audit && cd backend && composer audit",
+    "security:fix": "npm audit fix",
+    "security:scan:images": "bash security/scan-images.sh",
+    "security:scan:zap": "bash security/zap-scan.sh",
+    "test:backend": "cd backend && vendor/bin/phpunit",
+    "test:frontend": "cd frontend && npm test",
+    "test:e2e": "playwright test",
+    "test:performance": "k6 run performance/backend/load-test.js",
+    "lint:backend": "cd backend && vendor/bin/phpstan analyse",
+    "lint:frontend": "cd frontend && npm run lint"
+  },
+  "keywords": ["bpms", "workflow", "process-management"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.1"
+  }
+}

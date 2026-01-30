@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "Running pre-commit checks..."
+
+# Run backend unit tests
+echo "→ Running backend unit tests..."
+cd backend && vendor/bin/phpunit --testsuite=unit || {
+    echo "❌ Backend unit tests failed!"
+    exit 1
+}
+cd ..
+
+# Run frontend unit tests
+echo "→ Running frontend unit tests..."
+cd frontend && npm run test:run || {
+    echo "❌ Frontend unit tests failed!"
+    exit 1
+}
+cd ..
+
+# Run linters
+echo "→ Running linters..."
+cd frontend && npm run lint || {
+    echo "❌ Frontend linting failed!"
+    exit 1
+}
+cd ..
+
+echo "✅ Pre-commit checks passed!"
