@@ -84,7 +84,17 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "db:reset": "php bin/console doctrine:database:drop --force --if-exists && php bin/console doctrine:database:create && php bin/console doctrine:migrations:migrate --no-interaction",
+        "db:seed": "php bin/console doctrine:fixtures:load --no-interaction",
+        "db:refresh": [
+            "@db:reset",
+            "@db:seed"
+        ],
+        "test": "vendor/bin/phpunit",
+        "test:unit": "vendor/bin/phpunit --testsuite=unit",
+        "test:integration": "vendor/bin/phpunit --testsuite=integration",
+        "phpstan": "vendor/bin/phpstan analyse"
     },
     "conflict": {
         "symfony/symfony": "*"
