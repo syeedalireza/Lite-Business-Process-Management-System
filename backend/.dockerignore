@@ -1,0 +1,24 @@
+# Vendor and dependencies
+vendor/
+var/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+
+# Logs
+*.log
+
+# Tests
+tests/
+phpunit.xml
+.phpunit.result.cache

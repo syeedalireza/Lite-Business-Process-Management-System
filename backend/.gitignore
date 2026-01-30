@@ -1,0 +1,21 @@
+# Cache and logs
+/var/
+/vendor/
+
+# Configuration
+/.env.local
+/.env.local.php
+/.env.*.local
+
+# JWT keys
+/config/jwt/*.pem
+
+# PHPUnit
+.phpunit.result.cache
+/phpunit.xml
+
+# Build
+/public/bundles/
+
+# Composer
+composer.phar
